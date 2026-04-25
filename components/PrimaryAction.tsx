@@ -264,8 +264,9 @@ export function PrimaryAction({
                     borderBottom: "1px solid var(--border)"
                   }}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span
+                      className="shrink-0"
                       style={{
                         width: "6px",
                         height: "6px",
@@ -274,9 +275,11 @@ export function PrimaryAction({
                       }}
                       aria-hidden
                     />
-                    <span className="t-body text-text-1">{med.name}</span>
+                    <span className="t-body min-w-0 flex-1 truncate text-text-1">
+                      {med.name}
+                    </span>
                   </div>
-                  <div className="t-aux text-text-3">
+                  <div className="t-aux shrink-0 text-text-3">
                     {med.dose} × {med.perDose} {med.form}
                   </div>
                 </li>
@@ -289,21 +292,22 @@ export function PrimaryAction({
         <div className="flex flex-col gap-3">
           <button
             onClick={() => onTakeSlot(nextSlot.key)}
-            className="group flex w-full items-center justify-between text-bg transition-colors"
+            className="group flex w-full items-center justify-between transition-colors"
             style={{
-              background: "var(--text-1)",
-              border: "1px solid var(--text-1)",
+              background: "var(--accent)",
+              border: "1px solid var(--accent)",
+              color: "#ffffff",
               padding: "20px 24px"
             }}
             onMouseEnter={(e) => {
               const t = e.currentTarget as HTMLButtonElement;
-              t.style.background = "var(--accent)";
-              t.style.borderColor = "var(--accent)";
+              t.style.background = "var(--accent-deep)";
+              t.style.borderColor = "var(--accent-deep)";
             }}
             onMouseLeave={(e) => {
               const t = e.currentTarget as HTMLButtonElement;
-              t.style.background = "var(--text-1)";
-              t.style.borderColor = "var(--text-1)";
+              t.style.background = "var(--accent)";
+              t.style.borderColor = "var(--accent)";
             }}
           >
             <span className="flex items-center gap-3">
