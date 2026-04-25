@@ -232,7 +232,7 @@ export function NewsTicker() {
         style={{
           paddingLeft: "120px",
           gap: "48px",
-          animation: "ticker-scroll 90s linear infinite",
+          animation: "ticker-scroll 60s linear infinite",
           willChange: "transform"
         }}
       >
