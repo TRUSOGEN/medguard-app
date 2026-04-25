@@ -2,7 +2,7 @@
 
 import { Medication } from "@/lib/types";
 import { daysLeft, classNames } from "@/lib/utils";
-import { Plus, Pause, Play, Package, Check, X } from "lucide-react";
+import { Plus, Pause, Play, Minus, Package } from "lucide-react";
 import { useState } from "react";
 import { timeSlots } from "@/lib/data";
 
@@ -295,159 +295,53 @@ function MedicationCard({
       </div>
 
       {/* 操作按钮 */}
-      <StockActions
-        med={med}
-        paused={paused}
-        onUpdateStock={onUpdateStock}
-        onTogglePause={onTogglePause}
-      />
-    </article>
-  );
-}
-
-/* === 库存操作区 === */
-function StockActions({
-  med,
-  paused,
-  onUpdateStock,
-  onTogglePause
-}: {
-  med: Medication;
-  paused: boolean;
-  onUpdateStock: (id: number, delta: number) => void;
-  onTogglePause: (id: number) => void;
-}) {
-  const [inputMode, setInputMode] = useState(false);
-  const [amount, setAmount] = useState(30);
-
-  const handleConfirm = () => {
-    if (amount > 0) {
-      onUpdateStock(med.id, amount);
-    }
-    setInputMode(false);
-    setAmount(30);
-  };
-
-  const handleCancel = () => {
-    setInputMode(false);
-    setAmount(30);
-  };
-
-  if (inputMode) {
-    return (
-      <div className="mt-5">
-        <div className="t-micro text-text-3" style={{ marginBottom: "8px" }}>
-          REFILL · 补充多少片
-        </div>
-        <div className="flex gap-2">
-          <input
-            type="number"
-            min={1}
-            value={amount}
-            autoFocus
-            onChange={(e) => {
-              const n = parseInt(e.target.value, 10);
-              setAmount(Number.isNaN(n) ? 0 : n);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleConfirm();
-              if (e.key === "Escape") handleCancel();
-            }}
-            className="numeric flex-1 transition-colors"
-            style={{
-              background: "transparent",
-              border: "1px solid var(--border)",
-              padding: "10px 12px",
-              color: "var(--text-1)",
-              fontSize: "16px",
-              outline: "none"
-            }}
-            onFocus={(e) => {
-              (e.currentTarget as HTMLInputElement).style.borderColor =
-                "var(--text-1)";
-            }}
-            onBlur={(e) => {
-              (e.currentTarget as HTMLInputElement).style.borderColor =
-                "var(--border)";
-            }}
-          />
-          <button
-            onClick={handleConfirm}
-            className="flex items-center justify-center transition-colors"
-            style={{
-              background: "var(--text-1)",
-              color: "#fff",
-              border: "1px solid var(--text-1)",
-              padding: "10px 14px",
-              fontSize: "12px"
-            }}
-            aria-label="确认补充"
-          >
-            <Check size={12} strokeWidth={2} />
-          </button>
-          <button
-            onClick={handleCancel}
-            className="flex items-center justify-center transition-colors text-text-2 hover:text-text-1"
-            style={{
-              border: "1px solid var(--border)",
-              padding: "10px 14px",
-              fontSize: "12px"
-            }}
-            aria-label="取消"
-          >
-            <X size={12} strokeWidth={1.5} />
-          </button>
-        </div>
-        <div className="t-aux mt-2 text-text-3">
-          回车确认 · ESC 取消
-        </div>
+      <div className="mt-5 flex gap-2">
+        <button
+          onClick={() => onUpdateStock(med.id, 7)}
+          className="flex flex-1 items-center justify-center gap-1 transition-colors text-text-2 hover:text-sage hover:border-sage"
+          style={{
+            border: "1px solid var(--border)",
+            padding: "10px 0",
+            fontSize: "12px"
+          }}
+          title="补充 7 片"
+          aria-label="补充库存 7"
+        >
+          <Plus size={12} strokeWidth={1.5} />
+          +7
+        </button>
+        <button
+          onClick={() => onUpdateStock(med.id, -1)}
+          className="flex flex-1 items-center justify-center gap-1 transition-colors text-text-2 hover:text-accent hover:border-accent"
+          style={{
+            border: "1px solid var(--border)",
+            padding: "10px 0",
+            fontSize: "12px"
+          }}
+          title="消耗 1 片"
+          aria-label="消耗库存 1"
+        >
+          <Minus size={12} strokeWidth={1.5} />
+          -1
+        </button>
+        <button
+          onClick={() => onTogglePause(med.id)}
+          className="flex items-center justify-center transition-colors text-text-2 hover:text-text-1"
+          style={{
+            border: "1px solid var(--border)",
+            padding: "10px 14px",
+            fontSize: "12px"
+          }}
+          title={paused ? "恢复服用" : "暂停服用"}
+          aria-label={paused ? "恢复服用" : "暂停服用"}
+        >
+          {paused ? (
+            <Play size={12} strokeWidth={1.5} />
+          ) : (
+            <Pause size={12} strokeWidth={1.5} />
+          )}
+        </button>
       </div>
-    );
-  }
-
-  return (
-    <div className="mt-5 flex gap-2">
-      <button
-        onClick={() => setInputMode(true)}
-        className="flex flex-1 items-center justify-center gap-1.5 transition-colors text-text-2"
-        style={{
-          border: "1px solid var(--border)",
-          padding: "10px 0",
-          fontSize: "12px"
-        }}
-        onMouseEnter={(e) => {
-          const t = e.currentTarget as HTMLButtonElement;
-          t.style.borderColor = "var(--sage)";
-          t.style.color = "var(--sage)";
-        }}
-        onMouseLeave={(e) => {
-          const t = e.currentTarget as HTMLButtonElement;
-          t.style.borderColor = "var(--border)";
-          t.style.color = "var(--text-2)";
-        }}
-        title="补充库存"
-        aria-label="补充库存"
-      >
-        <Plus size={12} strokeWidth={1.5} />
-        补充库存
-      </button>
-      <button
-        onClick={() => onTogglePause(med.id)}
-        className="flex items-center justify-center transition-colors text-text-2 hover:text-text-1"
-        style={{
-          border: "1px solid var(--border)",
-          padding: "10px 14px",
-          fontSize: "12px"
-        }}
-        title={paused ? "恢复服用" : "暂停服用"}
-        aria-label={paused ? "恢复服用" : "暂停服用"}
-      >
-        {paused ? (
-          <Play size={12} strokeWidth={1.5} />
-        ) : (
-          <Pause size={12} strokeWidth={1.5} />
-        )}
-      </button>
-    </div>
+    </article>
   );
 }

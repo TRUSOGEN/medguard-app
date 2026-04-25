@@ -49,13 +49,13 @@ export function PrimaryAction({
         style={{
           background: "var(--accent-deep)",
           color: "#fff",
-          border: "1px solid var(--accent-deep)"
+          border: "1px solid var(--gold)"
         }}
         aria-label="今日全部完成"
       >
         <div
           className="absolute inset-x-0 top-0"
-          style={{ height: "3px", background: "var(--sage-soft)" }}
+          style={{ height: "3px", background: "var(--sage)" }}
           aria-hidden
         />
         <div
