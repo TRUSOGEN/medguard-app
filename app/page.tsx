@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Topbar } from "@/components/Topbar";
 import { PrimaryAction } from "@/components/PrimaryAction";
 import { Timeline } from "@/components/Timeline";
+import { NewsTicker } from "@/components/NewsTicker";
 import { MedicationGrid } from "@/components/MedicationGrid";
 import { FollowupCalendar } from "@/components/FollowupCalendar";
 import { FamilyGuard } from "@/components/FamilyGuard";
@@ -14,7 +15,7 @@ import { BreatheOverlay } from "@/components/BreatheOverlay";
 import { TabBar } from "@/components/TabBar";
 import { AddMedModal } from "@/components/AddMedModal";
 import { InviteModal } from "@/components/InviteModal";
-import { defaultMeds, applyTipToSlot } from "@/lib/data";
+import { defaultMeds } from "@/lib/data";
 import { loadLocal, saveLocal } from "@/lib/storage";
 import {
   Medication,
@@ -48,9 +49,6 @@ export default function Page() {
   const [takenMap, setTakenMap] = useState<Record<string, TimeSlotKey[]>>({});
   const [modal, setModal] = useState<ModalKind>(null);
   const [mounted, setMounted] = useState(false);
-  const [soundOn, setSoundOn] = useState(true);
-  const [tipsApplied, setTipsApplied] = useState<string[]>([]);
-  const [tipsVersion, setTipsVersion] = useState(0); // 用于强制 timeSlots 改动后重渲染
   const [toast, setToast] = useState<ToastState>({
     visible: false,
     type: "success",
@@ -160,40 +158,6 @@ export default function Page() {
     showToast("数据已重置", "已恢复演示初始状态。", "info");
   };
 
-  const exportData = () => {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      version: 2,
-      meds,
-      takenMap
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json;charset=utf-8"
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `medguard-data-${todayKey}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setModal(null);
-    showToast("数据已导出", "您可以保存这份 JSON 备份或交给医生。", "info");
-  };
-
-  const applyNoonTip = () => {
-    if (tipsApplied.includes("noon-8")) return;
-    applyTipToSlot("noon", -8);
-    setTipsApplied((old) => [...old, "noon-8"]);
-    setTipsVersion((v) => v + 1);
-    showToast(
-      "建议已采纳",
-      "午餐后用药提醒已提前 8 分钟,今日时间线已同步更新。"
-    );
-    setActivePage("home"); // 自动切回首页让用户看到效果
-  };
-
   // === 顶部章节信息 ===
   const pageMeta = useMemo(() => PAGE_META[activePage], [activePage]);
 
@@ -214,7 +178,7 @@ export default function Page() {
         }}
       >
         {activePage === "home" ? (
-          <div className="fade-in flex flex-col gap-12 max-sm:gap-8" key={`home-${tipsVersion}`}>
+          <div className="fade-in flex flex-col gap-12 max-sm:gap-8" key="home">
             {/* Hero 主角 */}
             <PrimaryAction
               meds={meds}
@@ -222,6 +186,9 @@ export default function Page() {
               onTakeSlot={toggleSlot}
               onOpenBreathe={() => setModal("breathe")}
             />
+
+            {/* 健康资讯滚动条 */}
+            <NewsTicker />
 
             {/* 时间线 */}
             <div>
@@ -284,13 +251,7 @@ export default function Page() {
                 onOpenInvite={() => setModal("invite")}
               />
             ) : (
-              <Insights
-                onToast={showToast}
-                onApplyNoonTip={applyNoonTip}
-                noonTipApplied={tipsApplied.includes("noon-8")}
-                soundOn={soundOn}
-                onToggleSound={() => setSoundOn((v) => !v)}
-              />
+              <Insights onToast={showToast} />
             )}
           </div>
         )}
@@ -362,108 +323,63 @@ export default function Page() {
           subtitle="当前为 Next.js 原型 · 数据存于本地"
           onClose={() => setModal(null)}
         >
-          <div className="flex flex-col gap-4">
-            {/* 提醒声音 - 真开关 */}
-            <div
-              style={{
-                paddingBottom: "16px",
-                borderBottom: "1px solid var(--border)"
-              }}
-            >
-              <div className="t-micro text-text-3">提醒声音</div>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="t-body text-text-2">
-                  {soundOn ? "柔和提示音" : "静音模式"}
-                </span>
-                <button
-                  onClick={() => {
-                    setSoundOn((v) => !v);
-                    showToast(
-                      soundOn ? "已切换为静音" : "已开启提示音",
-                      soundOn
-                        ? "今后用药提醒不会响。"
-                        : "今后用药提醒会有柔和提示音。",
-                      "info"
-                    );
-                  }}
-                  role="switch"
-                  aria-checked={soundOn}
-                  className="relative transition-colors"
-                  style={{
-                    width: "44px",
-                    height: "24px",
-                    borderRadius: "999px",
-                    background: soundOn ? "var(--sage)" : "var(--border-strong)"
-                  }}
-                  aria-label={soundOn ? "关闭提示音" : "开启提示音"}
-                >
-                  <span
+          <div className="flex flex-col gap-3">
+            {[
+              {
+                label: "账户",
+                desc: "李阿姨 · 演示账号",
+                actionLabel: "管理",
+                onAction: () =>
+                  showToast("提示", "演示模式下无需登录。", "info")
+              },
+              {
+                label: "提醒声音",
+                desc: "柔和提示音 · 低打扰",
+                actionLabel: "切换",
+                onAction: () => {
+                  setModal(null);
+                  showToast("声音已更新", "已切换为柔和低打扰模式。");
+                }
+              },
+              {
+                label: "数据",
+                desc: "清除本地缓存",
+                actionLabel: "重置",
+                onAction: () => setModal("reset-confirm"),
+                danger: true
+              }
+            ].map((row, i, arr) => (
+              <div
+                key={row.label}
+                style={{
+                  paddingBottom: i < arr.length - 1 ? "12px" : "0",
+                  borderBottom:
+                    i < arr.length - 1 ? "1px solid var(--border)" : "0"
+                }}
+              >
+                <div className="t-micro text-text-3">{row.label}</div>
+                <div className="mt-1 flex items-center justify-between">
+                  <span className="t-body text-text-2">{row.desc}</span>
+                  <button
+                    onClick={row.onAction}
+                    className="t-aux transition-colors"
                     style={{
-                      position: "absolute",
-                      top: "2px",
-                      left: soundOn ? "22px" : "2px",
-                      width: "20px",
-                      height: "20px",
-                      borderRadius: "999px",
-                      background: "#fff",
-                      transition: "left 200ms cubic-bezier(0.22,1,0.36,1)"
+                      color: row.danger ? "var(--danger)" : "var(--text-3)"
                     }}
-                  />
-                </button>
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.color =
+                        row.danger ? "var(--danger)" : "var(--text-1)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.color =
+                        row.danger ? "var(--danger)" : "var(--text-3)";
+                    }}
+                  >
+                    {row.actionLabel}
+                  </button>
+                </div>
               </div>
-            </div>
-
-            {/* 数据导出 */}
-            <div
-              style={{
-                paddingBottom: "16px",
-                borderBottom: "1px solid var(--border)"
-              }}
-            >
-              <div className="t-micro text-text-3">数据导出</div>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="t-body text-text-2">下载 JSON 备份</span>
-                <button
-                  onClick={exportData}
-                  className="t-aux transition-colors"
-                  style={{ color: "var(--text-3)" }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.color =
-                      "var(--text-1)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.color =
-                      "var(--text-3)";
-                  }}
-                >
-                  导出
-                </button>
-              </div>
-            </div>
-
-            {/* 数据重置 */}
-            <div>
-              <div className="t-micro text-text-3">数据</div>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="t-body text-text-2">清除本地缓存</span>
-                <button
-                  onClick={() => setModal("reset-confirm")}
-                  className="t-aux transition-colors"
-                  style={{ color: "var(--danger)" }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.color =
-                      "var(--danger)";
-                    (e.currentTarget as HTMLButtonElement).style.opacity =
-                      "0.7";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.opacity = "1";
-                  }}
-                >
-                  重置
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
         </Modal>
       )}

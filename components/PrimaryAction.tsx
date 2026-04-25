@@ -59,11 +59,8 @@ export function PrimaryAction({
           aria-hidden
         />
         <div
-          className="grid items-end gap-10 max-md:grid-cols-1"
-          style={{
-            padding: "64px",
-            gridTemplateColumns: "1fr 320px"
-          }}
+          className="hero-grid items-end gap-10 max-md:gap-6"
+          style={{ padding: "64px" }}
         >
           <div>
             <div
@@ -179,8 +176,7 @@ export function PrimaryAction({
       />
 
       <div
-        className="grid items-end gap-10 p-16 max-md:grid-cols-1 max-md:gap-6 max-md:p-6 max-sm:p-5"
-        style={{ gridTemplateColumns: "1fr 320px" }}
+        className="hero-grid items-end gap-10 p-16 max-md:gap-6 max-md:p-6 max-sm:p-5"
       >
         {/* === 左侧主内容 === */}
         <div className="min-w-0">
