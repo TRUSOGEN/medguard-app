@@ -59,7 +59,7 @@ export function PrimaryAction({
           aria-hidden
         />
         <div
-          className="grid items-end gap-10 max-md:grid-cols-1 max-md:gap-6 max-md:p-7"
+          className="grid items-end gap-10 max-md:grid-cols-1"
           style={{
             padding: "64px",
             gridTemplateColumns: "1fr 320px"
@@ -179,7 +179,7 @@ export function PrimaryAction({
       />
 
       <div
-        className="grid items-end gap-10 p-16 max-md:grid-cols-1 max-md:p-7"
+        className="grid items-end gap-10 p-16 max-md:grid-cols-1 max-md:gap-6 max-md:p-6 max-sm:p-5"
         style={{ gridTemplateColumns: "1fr 320px" }}
       >
         {/* === 左侧主内容 === */}
@@ -212,10 +212,10 @@ export function PrimaryAction({
             <span className="text-text-3"> · {nextSlot.label}</span>
           </h1>
 
-          {/* 主角数字（72px / 移动端 48px） */}
-          <div className="mt-6 flex items-baseline gap-5 max-md:gap-3">
+          {/* 主角数字（72px / 移动端 56 / 超小屏 44） */}
+          <div className="mt-6 flex flex-wrap items-baseline gap-5 max-md:gap-3">
             <div
-              className="numeric leading-none max-md:text-[48px]"
+              className="numeric leading-none max-md:text-[56px] max-sm:text-[44px]"
               style={{
                 fontSize: "72px",
                 color: meta.timeColor
@@ -289,22 +289,21 @@ export function PrimaryAction({
         <div className="flex flex-col gap-3">
           <button
             onClick={() => onTakeSlot(nextSlot.key)}
-            className="group flex w-full items-center justify-between transition-colors"
+            className="group flex w-full items-center justify-between text-bg transition-colors"
             style={{
-              background: "var(--accent)",
-              border: "1px solid var(--accent)",
-              color: "#ffffff",
+              background: "var(--text-1)",
+              border: "1px solid var(--text-1)",
               padding: "20px 24px"
             }}
             onMouseEnter={(e) => {
               const t = e.currentTarget as HTMLButtonElement;
-              t.style.background = "var(--accent-deep)";
-              t.style.borderColor = "var(--accent-deep)";
+              t.style.background = "var(--accent)";
+              t.style.borderColor = "var(--accent)";
             }}
             onMouseLeave={(e) => {
               const t = e.currentTarget as HTMLButtonElement;
-              t.style.background = "var(--accent)";
-              t.style.borderColor = "var(--accent)";
+              t.style.background = "var(--text-1)";
+              t.style.borderColor = "var(--text-1)";
             }}
           >
             <span className="flex items-center gap-3">

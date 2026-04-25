@@ -56,7 +56,7 @@ export function Timeline({
           return (
             <li
               key={slot.key}
-              className="grid items-center gap-5 transition-colors hover:bg-bg-2 max-sm:grid-cols-[80px_1fr] max-sm:gap-3"
+              className="grid items-center gap-5 transition-colors hover:bg-bg-2 max-sm:flex max-sm:flex-wrap max-sm:gap-3"
               style={{
                 gridTemplateColumns: "88px 28px 1fr auto",
                 padding: "20px 24px",
@@ -152,7 +152,7 @@ export function Timeline({
               </div>
 
               {/* 4. 按钮列 */}
-              <div className="max-sm:col-span-2 max-sm:flex max-sm:justify-end">
+              <div className="max-sm:flex max-sm:w-full max-sm:justify-end">
                 <SlotButton
                   status={status}
                   onClick={() => onToggleSlot(slot.key)}
@@ -188,13 +188,12 @@ function SlotButton({
         onClick={onClick}
         className="btn"
         style={{
-          background: "var(--accent-deep)",
+          background: "var(--accent)",
           color: "#fff",
-          border: "1px solid var(--accent-deep)",
+          border: "1px solid var(--accent)",
           padding: "12px 18px",
           fontSize: "13px",
-          fontWeight: 400,
-          minHeight: "44px"
+          fontWeight: 400
         }}
         onMouseEnter={(e) => {
           const t = e.currentTarget as HTMLButtonElement;
@@ -224,8 +223,7 @@ function SlotButton({
           border: "1px solid var(--danger)",
           padding: "12px 18px",
           fontSize: "13px",
-          fontWeight: 400,
-          minHeight: "44px"
+          fontWeight: 400
         }}
       >
         <Clock size={12} strokeWidth={1.5} />
