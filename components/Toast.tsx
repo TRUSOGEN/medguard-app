@@ -41,7 +41,7 @@ export function Toast({ toast }: { toast: ToastState }) {
       style={{ top: "24px", right: "24px" }}
     >
       <div
-        className="pointer-events-auto relative flex items-start gap-3 bg-bg"
+        className="pointer-events-none relative flex items-start gap-3 bg-bg"
         style={{
           minWidth: "280px",
           maxWidth: "380px",

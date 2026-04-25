@@ -1,4 +1,4 @@
-// File: /Users/trusoegn/Vibe Coding/medguard-v2-final/app/page.tsx
+// File: /Users/trusoegn/Documents/GitHub/medguard/app/page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
