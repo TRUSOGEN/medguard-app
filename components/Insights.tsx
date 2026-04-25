@@ -23,7 +23,7 @@ export function Insights({
   soundOn = true,
   onToggleSound
 }: {
-  onToast: (title: string, text: string) => void;
+  onToast: (title: string, text: string, type?: "success" | "info") => void;
   onApplyNoonTip?: () => void;
   noonTipApplied?: boolean;
   soundOn?: boolean;
