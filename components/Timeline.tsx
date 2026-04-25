@@ -193,7 +193,8 @@ function SlotButton({
           border: "1px solid var(--accent)",
           padding: "12px 18px",
           fontSize: "13px",
-          fontWeight: 400
+          fontWeight: 400,
+          minHeight: "44px"
         }}
         onMouseEnter={(e) => {
           const t = e.currentTarget as HTMLButtonElement;
@@ -223,7 +224,8 @@ function SlotButton({
           border: "1px solid var(--danger)",
           padding: "12px 18px",
           fontSize: "13px",
-          fontWeight: 400
+          fontWeight: 400,
+          minHeight: "44px"
         }}
       >
         <Clock size={12} strokeWidth={1.5} />

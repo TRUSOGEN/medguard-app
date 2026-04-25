@@ -140,6 +140,7 @@ export function AddMedModal({
                   className="flex flex-col items-center justify-center transition-colors"
                   style={{
                     width: "64px",
+                    minHeight: "56px",
                     padding: "10px 0",
                     background: on ? "var(--text-1)" : "transparent",
                     color: on ? "var(--bg)" : "var(--text-3)",

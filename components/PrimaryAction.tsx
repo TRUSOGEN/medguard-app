@@ -59,7 +59,7 @@ export function PrimaryAction({
           aria-hidden
         />
         <div
-          className="grid items-end gap-10 max-md:grid-cols-1"
+          className="grid items-end gap-10 max-md:grid-cols-1 max-md:gap-6 max-md:p-7"
           style={{
             padding: "64px",
             gridTemplateColumns: "1fr 320px"

@@ -498,11 +498,11 @@ function EventPopover({
 
             <button
               onClick={onClose}
-              className="flex h-8 w-8 shrink-0 items-center justify-center text-text-3 transition-colors hover:text-text-1"
+              className="flex h-11 w-11 shrink-0 items-center justify-center text-text-3 transition-colors hover:text-text-1"
               style={{ border: "1px solid var(--border)" }}
               aria-label="关闭"
             >
-              <X size={14} strokeWidth={1.5} />
+              <X size={16} strokeWidth={1.5} />
             </button>
           </div>
 

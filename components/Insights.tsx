@@ -1,7 +1,7 @@
 "use client";
 
 import { foodRisks, weeklyAdherence } from "@/lib/data";
-import { Activity, Brain, Utensils, Volume2, ArrowUpRight } from "lucide-react";
+import { Activity, Brain, Utensils, Volume2, VolumeX, ArrowUpRight, Check } from "lucide-react";
 import { classNames } from "@/lib/utils";
 
 const WEEK_LABELS = ["一", "二", "三", "四", "五", "六", "日"];
@@ -17,9 +17,17 @@ const WEEK_LABELS = ["一", "二", "三", "四", "五", "六", "日"];
  * 颜色克制：sage 表示稳定 / gold 表示中等 / danger 表示高风险
  */
 export function Insights({
-  onToast
+  onToast,
+  onApplyNoonTip,
+  noonTipApplied = false,
+  soundOn = true,
+  onToggleSound
 }: {
   onToast: (title: string, text: string) => void;
+  onApplyNoonTip?: () => void;
+  noonTipApplied?: boolean;
+  soundOn?: boolean;
+  onToggleSound?: () => void;
 }) {
   const avg = Math.round(
     weeklyAdherence.reduce((a, b) => a + b, 0) / weeklyAdherence.length
@@ -189,29 +197,45 @@ export function Insights({
           </div>
 
           <button
-            onClick={() => onToast("提醒已优化", "午餐后提醒已提前 8 分钟。")}
+            onClick={() => {
+              if (noonTipApplied) return;
+              if (onApplyNoonTip) onApplyNoonTip();
+              else onToast("提醒已优化", "午餐后提醒已提前 8 分钟。");
+            }}
+            disabled={noonTipApplied}
             className="mt-5 flex w-full items-center justify-between transition-colors"
             style={{
-              background: "var(--accent)",
-              color: "#fff",
+              background: noonTipApplied
+                ? "rgba(255,255,255,0.08)"
+                : "var(--accent)",
+              color: noonTipApplied ? "rgba(255,255,255,0.5)" : "#fff",
               padding: "14px 16px",
               fontSize: "13px",
               fontWeight: 400,
-              border: "1px solid var(--accent)"
+              border: noonTipApplied
+                ? "1px solid rgba(255,255,255,0.1)"
+                : "1px solid var(--accent)",
+              cursor: noonTipApplied ? "default" : "pointer"
             }}
             onMouseEnter={(e) => {
+              if (noonTipApplied) return;
               const t = e.currentTarget as HTMLButtonElement;
               t.style.background = "var(--accent-deep)";
               t.style.borderColor = "var(--accent-deep)";
             }}
             onMouseLeave={(e) => {
+              if (noonTipApplied) return;
               const t = e.currentTarget as HTMLButtonElement;
               t.style.background = "var(--accent)";
               t.style.borderColor = "var(--accent)";
             }}
           >
-            <span>应用这条建议</span>
-            <ArrowUpRight size={12} strokeWidth={1.5} />
+            <span>{noonTipApplied ? "已采纳 · 提醒已提前到 12:22" : "应用这条建议"}</span>
+            {noonTipApplied ? (
+              <Check size={12} strokeWidth={2} />
+            ) : (
+              <ArrowUpRight size={12} strokeWidth={1.5} />
+            )}
           </button>
         </div>
       </div>
@@ -308,10 +332,31 @@ export function Insights({
           </p>
         </div>
         <button
-          onClick={() => onToast("声音模式已切换", "已切换为低打扰柔和提示音。")}
+          onClick={() => {
+            if (onToggleSound) {
+              onToggleSound();
+              onToast(
+                soundOn ? "已切换为静音" : "已开启提示音",
+                soundOn ? "提醒不再发声。" : "已恢复柔和提示音。",
+                "info"
+              );
+            } else {
+              onToast("声音模式已切换", "已切换为低打扰柔和提示音。");
+            }
+          }}
           className="btn btn-primary max-sm:w-full"
         >
-          切换声音模式
+          {soundOn ? (
+            <>
+              <Volume2 size={12} strokeWidth={1.5} />
+              切换为静音
+            </>
+          ) : (
+            <>
+              <VolumeX size={12} strokeWidth={1.5} />
+              开启提示音
+            </>
+          )}
         </button>
       </div>
     </section>

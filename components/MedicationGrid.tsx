@@ -84,6 +84,7 @@ export function MedicationGrid({
                 )}
                 style={{
                   padding: "8px 14px",
+                  minHeight: "44px",
                   fontSize: "13px",
                   fontWeight: 300
                 }}
@@ -358,6 +359,7 @@ function StockActions({
               background: "transparent",
               border: "1px solid var(--border)",
               padding: "10px 12px",
+              minHeight: "44px",
               color: "var(--text-1)",
               fontSize: "16px",
               outline: "none"
@@ -379,6 +381,7 @@ function StockActions({
               color: "#fff",
               border: "1px solid var(--text-1)",
               padding: "10px 14px",
+              minHeight: "44px",
               fontSize: "12px"
             }}
             aria-label="确认补充"
@@ -391,6 +394,7 @@ function StockActions({
             style={{
               border: "1px solid var(--border)",
               padding: "10px 14px",
+              minHeight: "44px",
               fontSize: "12px"
             }}
             aria-label="取消"
@@ -413,6 +417,7 @@ function StockActions({
         style={{
           border: "1px solid var(--border)",
           padding: "10px 0",
+          minHeight: "44px",
           fontSize: "12px"
         }}
         onMouseEnter={(e) => {
@@ -437,6 +442,7 @@ function StockActions({
         style={{
           border: "1px solid var(--border)",
           padding: "10px 14px",
+              minHeight: "44px",
           fontSize: "12px"
         }}
         title={paused ? "恢复服用" : "暂停服用"}

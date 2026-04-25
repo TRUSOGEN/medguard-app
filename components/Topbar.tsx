@@ -81,7 +81,12 @@ export function Topbar({
                   "relative flex items-baseline whitespace-nowrap transition-colors",
                   active ? "text-text-1" : "text-text-3 hover:text-text-1"
                 )}
-                style={{ padding: "8px 14px", fontSize: "13px", fontWeight: 300 }}
+                style={{
+                  padding: "12px 16px",
+                  fontSize: "14px",
+                  fontWeight: 300,
+                  minHeight: "44px"
+                }}
                 aria-current={active ? "page" : undefined}
               >
                 <span
@@ -116,7 +121,7 @@ export function Topbar({
             </span>
           </div>
           <div
-            className="flex h-9 w-9 items-center justify-center text-text-1"
+            className="flex h-11 w-11 items-center justify-center text-text-1"
             style={{
               border: "1px solid var(--border)",
               fontFamily: "var(--font-serif)",
@@ -128,7 +133,7 @@ export function Topbar({
           </div>
           <button
             onClick={onOpenSettings}
-            className="flex h-9 w-9 items-center justify-center text-text-3 transition-colors hover:text-text-1"
+            className="flex h-11 w-11 items-center justify-center text-text-3 transition-colors hover:text-text-1"
             style={{ border: "1px solid transparent" }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor =

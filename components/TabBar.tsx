@@ -40,7 +40,12 @@ export function TabBar<T extends string>({
               "relative flex items-baseline whitespace-nowrap transition-colors",
               isActive ? "text-text-1" : "text-text-3 hover:text-text-1"
             )}
-            style={{ padding: "12px 16px", fontSize: "14px", fontWeight: 300 }}
+            style={{
+              padding: "14px 16px",
+              fontSize: "14px",
+              fontWeight: 300,
+              minHeight: "48px"
+            }}
           >
             {item.num ? (
               <span

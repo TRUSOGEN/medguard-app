@@ -1,11 +1,29 @@
-import { Medication, TimeSlot } from "./types";
+import { Medication, TimeSlot, TimeSlotKey } from "./types";
 
-export const timeSlots: TimeSlot[] = [
+// 注意:这个数组是 mutable 的(let),用 applyTipToSlot 修改;
+// 直接 import { timeSlots } 在组件里使用是安全的,因为修改后会通过
+// page.tsx 的 tipsVersion key 触发重渲染,4 个组件会重新读取最新值。
+export let timeSlots: TimeSlot[] = [
   { key: "morning", time: "08:00", label: "早餐后", minutes: 480 },
   { key: "noon",    time: "12:30", label: "午餐后", minutes: 750 },
   { key: "evening", time: "18:30", label: "晚餐后", minutes: 1110 },
   { key: "bedtime", time: "22:00", label: "睡前",   minutes: 1320 }
 ];
+
+/**
+ * 把指定时段的提醒时间调整若干分钟(负数=提前)。
+ * 用于"应用建议"功能。
+ */
+export function applyTipToSlot(slotKey: TimeSlotKey, deltaMinutes: number) {
+  timeSlots = timeSlots.map((s) => {
+    if (s.key !== slotKey) return s;
+    const newMinutes = s.minutes + deltaMinutes;
+    const h = Math.floor(newMinutes / 60);
+    const m = newMinutes % 60;
+    const time = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    return { ...s, minutes: newMinutes, time };
+  });
+}
 
 /**
  * 药品色点严格使用设计系统的色彩变量；
