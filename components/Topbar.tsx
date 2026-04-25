@@ -45,7 +45,7 @@ export function Topbar({
         >
           <div
             className="flex h-10 w-10 shrink-0 items-center justify-center text-bg transition-colors group-hover:bg-accent"
-            style={{ background: "var(--text-1)", borderRadius: 0 }}
+            style={{ background: "var(--accent-deep)", borderRadius: 0 }}
           >
             <span
               className="font-serif"

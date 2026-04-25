@@ -188,9 +188,9 @@ function SlotButton({
         onClick={onClick}
         className="btn"
         style={{
-          background: "var(--accent)",
+          background: "var(--accent-deep)",
           color: "#fff",
-          border: "1px solid var(--accent)",
+          border: "1px solid var(--accent-deep)",
           padding: "12px 18px",
           fontSize: "13px",
           fontWeight: 400,
