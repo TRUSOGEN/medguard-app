@@ -11,12 +11,6 @@ const NAV_ITEMS: Array<{ key: TopNavKey; label: string; num: string }> = [
   { key: "more", label: "更多", num: "03" },
 ];
 
-/**
- * 顶部导航：
- * - 1px 底边线，无阴影
- * - 模块化品牌：方形 logo（无圆角）+ 中文名 + 微标签英文
- * - 右侧：用户头像（方形）+ 设置按钮
- */
 export function Topbar({
   activePage,
   onNavigate,
@@ -124,7 +118,7 @@ export function Topbar({
         </nav>
 
         {/* === 用户区 === */}
-        <div className="relative z-[80] flex items-center gap-3">
+        <div className="relative z-[9999] flex items-center gap-3">
           <div className="hidden items-baseline gap-2 sm:flex">
             <span className="t-aux text-text-3">您好</span>
             <span
@@ -152,22 +146,13 @@ export function Topbar({
 
           <button
             type="button"
-            onPointerUp={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onOpenSettings();
-            }}
-            className="relative z-[90] flex h-11 w-11 items-center justify-center text-text-3 transition-colors hover:text-text-1"
+            onClick={onOpenSettings}
+            className="relative z-[9999] flex h-11 w-11 items-center justify-center text-text-3 transition-colors hover:text-text-1"
             style={{
-              border: "1px solid transparent",
+              border: "1px solid var(--border)",
               pointerEvents: "auto",
               touchAction: "manipulation",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--border)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "transparent";
+              cursor: "pointer",
             }}
             aria-label="设置"
           >
